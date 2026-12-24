@@ -1199,3 +1199,145 @@ ul { margin: 0; padding-left: 20px; }
     .public-three-column .plexha-listing-card__body { min-height: 112px; padding: 11px 12px; }
     .public-feed-section__heading h2 { font-size: 13px; }
 }
+
+/* Readable type scale for public discovery pages on desktop and mobile. */
+.public-social-shell .discovery-topbar__nav a,
+.public-social-shell .discovery-topbar__account { font-size: 14px; }
+.public-three-column { font-size: 14px; }
+.public-sidebar-panel { padding: 18px; }
+.public-sidebar-panel h2 { font-size: 16px; }
+.public-sidebar-panel p { font-size: 13px; }
+.public-sidebar-kicker { font-size: 11px; }
+.public-profile-panel h2, .public-business-profile-card h2 { font-size: 17px; }
+.public-profile-panel > a, .public-business-profile-card > a { font-size: 13px; }
+.public-join-panel h2, .public-business-cta h2 { font-size: 20px; }
+.public-sidebar-primary, .public-sidebar-secondary { min-height: 44px; padding-right: 12px; padding-left: 12px; font-size: 13px; }
+.public-side-nav-item { min-height: 44px; font-size: 13px; }
+.public-sidebar-panel__heading > span, .public-sidebar-panel__heading > a, .public-sidebar-panel__heading a { font-size: 12px; }
+.public-category-link { min-height: 40px; font-size: 12px; }
+.public-search-hero { padding: 28px 30px 24px; }
+.public-search-hero__eyebrow { font-size: 11px; }
+.public-search-hero h1 { font-size: clamp(28px, 2.2vw, 36px); }
+.public-search-hero p { font-size: 14px; }
+.public-search-form { height: 50px; }
+.public-search-form input { height: 42px; font-size: 14px; }
+.public-search-form button { min-height: 40px; font-size: 13px; }
+.public-feed-tabs { min-height: 48px; gap: 24px; }
+.public-feed-tabs a { font-size: 13px; }
+.public-quick-categories a { min-height: 38px; padding-right: 12px; padding-left: 12px; font-size: 12px; }
+.public-feed-section__heading h2, .public-results-heading h2 { font-size: 19px; }
+.public-feed-section__heading p, .public-results-heading p { font-size: 12px; }
+.public-feed-section__heading > a { font-size: 12px; }
+.public-feed-empty h2 { font-size: 15px; }
+.public-feed-empty p, .public-feed-empty > a { font-size: 12px; }
+.public-filter-field { font-size: 12px; }
+.public-filter-field select, .public-filter-form .field .input, .public-filter-form .field .select { min-height: 44px; font-size: 13px; }
+.public-filter-form .field .label { font-size: 12px; }
+.public-business-verified, .public-business-category { font-size: 11px; }
+.public-business-heading h1 { font-size: 25px; }
+.public-business-heading p, .public-business-heading__count { font-size: 12px; }
+.public-business-contact-list small { font-size: 11px; }
+.public-business-contact-list strong { font-size: 12px; }
+.public-back-link { font-size: 13px; }
+.public-listing-article__content { padding: 26px; }
+.public-listing-article__content h1 { font-size: clamp(28px, 2.1vw, 34px); }
+.public-listing-article__byline { font-size: 13px; }
+.public-listing-article__description { font-size: 16px; line-height: 1.7; }
+.public-listing-benefit strong { font-size: 16px; }
+.public-listing-benefit span, .public-listing-article__muted { font-size: 13px; }
+.public-listing-article__section { font-size: 14px; }
+.public-listing-article__section h2 { font-size: 17px; }
+.public-listing-fact small, .public-related-item__type { font-size: 10px; }
+.public-listing-fact strong, .public-related-item strong { font-size: 13px; }
+.public-related-item small, .public-report-panel summary { font-size: 12px; }
+.public-business-row strong { font-size: 13px; }
+.public-business-row small, .public-sidebar-link { font-size: 12px; }
+.public-three-column .plexha-listing-card__body { gap: 9px; padding: 16px 17px; }
+.public-three-column .plexha-listing-card__eyebrow { font-size: 12px; }
+.public-three-column .plexha-listing-card__body h3 { font-size: 17px; }
+.public-three-column .plexha-listing-card__business { font-size: 12px; }
+.public-three-column .plexha-listing-card__apply { padding: 6px 9px; font-size: 11px; }
+.public-three-column .plexha-listing-card__category,
+.public-three-column .plexha-listing-card__benefit { min-height: 30px; font-size: 11px; }
+
+@media (max-width: 980px) and (min-width: 761px) {
+    .public-three-column { grid-template-columns: 220px minmax(0, 1fr); gap: 18px; }
+    .public-social-shell .discovery-topbar__inner { gap: 22px; }
+}
+
+@media (max-width: 760px) {
+    .public-social-shell .discovery-topbar__account { min-height: 40px; padding: 0 14px; font-size: 13px; }
+    .public-three-column { gap: 16px; padding: 14px 14px 28px; }
+    .public-social-feed { gap: 14px; }
+    .public-search-hero { padding: 21px 18px 17px; }
+    .public-search-hero__eyebrow { font-size: 11px; }
+    .public-search-hero h1 { max-width: 340px; margin-top: 8px; font-size: clamp(25px, 7vw, 31px); line-height: 1.15; }
+    .public-search-hero p { max-width: 340px; font-size: 14px; line-height: 1.45; }
+    .public-search-form { height: 48px; margin-top: 16px; }
+    .public-search-form input { height: 40px; font-size: 14px; }
+    .public-search-form button { min-height: 40px; padding: 0 13px; font-size: 13px; }
+    .public-feed-tabs { min-height: 48px; gap: 20px; }
+    .public-feed-tabs a { font-size: 13px; }
+    .public-quick-categories a { min-height: 40px; font-size: 12px; }
+    .public-feed-section { gap: 11px; }
+    .public-feed-section__heading h2, .public-results-heading h2 { font-size: 18px; }
+    .public-feed-section__heading p, .public-results-heading p { font-size: 12px; }
+    .public-feed-section__heading > a { font-size: 12px; }
+    .public-three-column .plexha-listing-card { grid-template-columns: 1fr; }
+    .public-three-column .plexha-listing-card__media { height: clamp(170px, 54vw, 230px); min-height: 170px; }
+    .public-three-column .plexha-listing-card__body { min-height: 132px; gap: 8px; padding: 14px; }
+    .public-three-column .plexha-listing-card__eyebrow { font-size: 12px; }
+    .public-three-column .plexha-listing-card__body h3 { font-size: 17px; line-height: 1.35; }
+    .public-three-column .plexha-listing-card__business { font-size: 12px; }
+    .public-three-column .plexha-listing-card__apply { font-size: 12px; }
+    .public-three-column .plexha-listing-card__category,
+    .public-three-column .plexha-listing-card__benefit { min-height: 30px; font-size: 11px; }
+    .public-sidebar-panel { padding: 16px; }
+    .public-sidebar-panel h2 { font-size: 16px; }
+    .public-sidebar-panel p { font-size: 13px; }
+    .public-filter-form { gap: 12px; }
+    .public-filter-form .field .input, .public-filter-form .field .select,
+    .public-filter-field select { min-height: 46px; font-size: 14px; }
+    .public-filter-form .field .label, .public-filter-field { font-size: 13px; }
+    .public-feed-empty { align-items: flex-start; flex-wrap: wrap; padding: 16px; }
+    .public-feed-empty h2 { font-size: 16px; }
+    .public-feed-empty p, .public-feed-empty > a { font-size: 13px; }
+    .public-business-cover { height: clamp(145px, 42vw, 210px); }
+    .public-business-heading { gap: 10px; padding: 0 13px 14px; }
+    .public-business-heading__logo { flex-basis: 60px; width: 60px; height: 60px; margin-top: -19px; }
+    .public-business-heading h1 { font-size: 19px; }
+    .public-business-heading p, .public-business-heading__count { font-size: 11px; }
+    .public-business-about-mobile h2 { font-size: 16px; }
+    .public-business-about-mobile p { font-size: 13px; }
+    .public-business-contact-list { grid-template-columns: 1fr; gap: 4px; }
+    .public-business-contact-list > div, .public-business-contact-list > a { align-items: center; gap: 9px; padding: 8px 2px; }
+    .public-business-contact-list__icon { flex-basis: 28px; width: 28px; height: 28px; font-size: 12px; }
+    .public-business-contact-list small { font-size: 11px; }
+    .public-business-contact-list strong { font-size: 13px; }
+    .public-back-link { font-size: 14px; }
+    .public-listing-article__content { gap: 14px; padding: 18px; }
+    .public-listing-article__content h1 { font-size: 25px; line-height: 1.2; }
+    .public-listing-article__byline { font-size: 13px; line-height: 1.5; }
+    .public-listing-article__description { font-size: 15px; line-height: 1.7; }
+    .public-listing-benefit strong { font-size: 16px; }
+    .public-listing-benefit span, .public-listing-article__muted { font-size: 13px; }
+    .public-listing-article__section { font-size: 14px; }
+    .public-listing-article__section h2 { font-size: 17px; }
+    .public-listing-article__actions .btn { min-height: 44px; font-size: 13px; }
+    .public-three-column--listing .public-listing-fact { padding: 10px 0; }
+    .public-three-column--listing .public-listing-fact small { font-size: 10px; }
+    .public-three-column--listing .public-listing-fact strong { font-size: 13px; }
+    .public-report-panel summary { font-size: 14px; }
+    .public-business-row strong { font-size: 14px; }
+    .public-business-row small, .public-sidebar-link { font-size: 12px; }
+    .discovery-bottom-nav a { min-height: 52px; font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+    .public-three-column { padding-right: 11px; padding-left: 11px; }
+    .public-search-hero { padding-right: 14px; padding-left: 14px; }
+    .public-search-form { gap: 5px; padding-left: 8px; }
+    .public-search-form input { font-size: 13px; }
+    .public-search-form button { padding: 0 10px; }
+    .public-listing-article__content { padding: 15px; }
+}
