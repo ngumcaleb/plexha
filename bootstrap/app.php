@@ -38,6 +38,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->statefulApi();
         $middleware->redirectGuestsTo(fn (Request $request) => match (true) {
+            $request->is('api/*') => null,
             $request->is('student*') => route('student.login'),
             $request->is('business*') => route('business.login'),
             default => route('admin.login'),

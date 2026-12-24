@@ -46,7 +46,7 @@ class StudentProfileService
         $profileData = array_intersect_key($data, array_flip(['institution', 'course', 'year_of_study']));
 
         if (isset($data['profile_image']) && $data['profile_image'] instanceof UploadedFile) {
-            $profileData['profile_image_path'] = MediaUploader::store($data['profile_image'], 'profiles');
+            $profileData['profile_image_path'] = MediaUploader::store($data['profile_image'], 'profiles')[0] ?? null;
         }
 
         $preferences = $profileData['preferences'] ?? $profile->preferences ?? [];

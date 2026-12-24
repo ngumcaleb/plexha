@@ -55,7 +55,7 @@ class BusinessListingFlowTest extends TestCase
             ->postJson('/api/v1/business/listings', $this->offerPayload([
                 'type' => 'opportunity',
                 'offer' => null,
-                'opportunity' => ['application_method' => 'email'],
+                'opportunity' => ['application_method' => 'email', 'application_contact' => 'careers@example.com'],
             ]))
             ->assertCreated();
     }
