@@ -40,7 +40,7 @@ Current active surfaces:
 1. `role` enum (`student`, `business`, `admin`) gates broad API access through `EnsureRole`.
 2. Spatie roles/permissions gate admin capabilities (`Super Admin`, `Content Moderator`). Admin login requires both enum role `admin` and one of those Spatie roles. Seed definitions are in `RolesAndPermissionsSeeder`.
 
-API registration accepts student/business only. `RegistrationService` creates a student profile or a pending business, creates a notification for a new business, and sends email verification. `AuthController` returns a Sanctum token. Authenticated routes generally include `auth:sanctum` and `active`; role-prefixed routes then apply student/business checks. Email verification is sent, but the main authenticated API group does not require the `verified` middleware.
+API registration accepts student/business only. `RegistrationService` creates a student profile or a pending business, creates a notification for a new business, and sends email verification. `AuthController` returns a Sanctum token. Authenticated routes generally include `auth:sanctum` and `active`; role-prefixed routes then apply student/business checks. Email verification is sent, but the main authenticated API group does not require the `verified` middleware. The web student and business portals share `/login`; after valid credentials the portal auth controller sends the user to the dashboard selected from the account role. `/student/login` and `/business/login` remain compatibility redirects to that shared screen. Admin sign-in remains separate at `/admin/login`.
 
 ### Student app onboarding and personalization
 

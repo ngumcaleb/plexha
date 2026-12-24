@@ -6,6 +6,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\RegisterRequest;
 use App\Models\Category;
+use App\Models\User;
 use App\Services\RegistrationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,25 +18,32 @@ class AuthController extends Controller
 {
     public function __construct(private readonly RegistrationService $registration) {}
 
-    public function showLogin(Request $request, string $portal): View|RedirectResponse
+    public function showSharedLogin(Request $request): View|RedirectResponse
     {
-        $role = UserRole::from($portal);
-
         if (Auth::check()) {
             $user = Auth::user();
-            if ($user->role === $role && $user->isActive()) {
-                return redirect()->route($portal.'.dashboard');
+            if ($user->isActive()) {
+                return redirect()->route($this->dashboardRoute($user));
             }
 
             $this->clearSession($request);
         }
 
-        return view('portal.auth.login', ['portal' => $portal]);
+        return view('portal.auth.login');
     }
 
-    public function login(Request $request, string $portal): RedirectResponse
+    public function sharedLogin(Request $request): RedirectResponse
     {
-        $role = UserRole::from($portal);
+        if (Auth::check()) {
+            $user = Auth::user();
+
+            if ($user->isActive()) {
+                return redirect()->route($this->dashboardRoute($user));
+            }
+
+            $this->clearSession($request);
+        }
+
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
@@ -46,15 +54,21 @@ class AuthController extends Controller
         }
 
         $user = Auth::user();
-        if ($user->role !== $role || ! $user->isActive()) {
+        if (! in_array($user->role, [UserRole::Student, UserRole::Business], true)) {
             $this->clearSession($request);
 
-            throw ValidationException::withMessages(['email' => ['This account cannot sign in to this portal.']]);
+            throw ValidationException::withMessages(['email' => ['Administrators should sign in through the admin portal.']]);
+        }
+
+        if (! $user->isActive()) {
+            $this->clearSession($request);
+
+            throw ValidationException::withMessages(['email' => ['Your account is not active. Please contact support.']]);
         }
 
         $request->session()->regenerate();
 
-        return redirect()->route($portal.'.dashboard');
+        return redirect()->route($this->dashboardRoute($user));
     }
 
     public function showRegister(Request $request, string $portal): View|RedirectResponse
@@ -101,5 +115,14 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+    }
+
+    private function dashboardRoute(User $user): string
+    {
+        return match ($user->role) {
+            UserRole::Student => 'student.dashboard',
+            UserRole::Business => 'business.dashboard',
+            UserRole::Admin => 'admin.dashboard',
+        };
     }
 }

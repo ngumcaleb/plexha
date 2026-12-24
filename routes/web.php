@@ -23,6 +23,10 @@ Route::get('/explore', [PublicController::class, 'explore'])->name('public.explo
 Route::get('/b/{business:slug}', [PublicController::class, 'business'])->name('public.businesses.show');
 Route::get('/listings/{listing:slug}', [PublicController::class, 'listing'])->name('public.listings.show');
 Route::post('/listings/{listing:slug}/report', [PublicController::class, 'report'])->name('public.listings.report')->middleware('throttle:10,1');
+
+Route::get('/login', [PortalAuthController::class, 'showSharedLogin'])->name('portal.login');
+Route::post('/login', [PortalAuthController::class, 'sharedLogin'])->middleware('throttle:auth')->name('portal.login.attempt');
+
 Route::post('/listings/{slug}/apply', [OpportunityApplicationController::class, 'store'])
     ->middleware(['auth', 'active', 'role:student', 'throttle:submissions'])
     ->name('public.listings.apply');
@@ -33,9 +37,10 @@ Route::get('/email/verify/{id}/{hash}', [PublicController::class, 'verifyEmail']
 
 foreach (['student', 'business'] as $portal) {
     Route::prefix($portal)->name($portal.'.')->group(function () use ($portal) {
+        Route::get('/login', fn () => redirect()->route('portal.login'))->name('login');
+        Route::post('/login', [PortalAuthController::class, 'sharedLogin'])->middleware('throttle:auth')->name('login.attempt');
+
         Route::middleware('guest')->group(function () use ($portal) {
-            Route::get('/login', [PortalAuthController::class, 'showLogin'])->defaults('portal', $portal)->name('login');
-            Route::post('/login', [PortalAuthController::class, 'login'])->defaults('portal', $portal)->middleware('throttle:auth')->name('login.attempt');
             Route::get('/register', [PortalAuthController::class, 'showRegister'])->defaults('portal', $portal)->name('register');
             Route::post('/register', [PortalAuthController::class, 'register'])->defaults('portal', $portal)->middleware('throttle:auth')->name('register.store');
         });
