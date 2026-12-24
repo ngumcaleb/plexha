@@ -11,7 +11,7 @@ $isDiscovery = in_array($currentRoute, ['student.discover', 'public.explore', 'p
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ $title }} | Plexha</title>
-    <link rel="stylesheet" href="{{ asset('css/plexa.css') }}?v={{ filemtime(public_path('css/plexa.css')) }}"><link rel="icon" type="image/png" href="{{ asset('images/plexha-app-icon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/plexa.css') }}@if(file_exists(public_path('css/plexa.css')))?v={{ filemtime(public_path('css/plexa.css')) }}@endif"><link rel="icon" type="image/png" href="{{ asset('images/plexha-app-icon.png') }}">
 </head>
 <body class="student-app-shell">
     <header class="student-app-header">
