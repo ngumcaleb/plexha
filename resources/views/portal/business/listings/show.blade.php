@@ -1,0 +1,26 @@
+<x-layout.portal portal="business" :title="$listing->title">
+    <div class="row row--between" style="margin-bottom:20px"><a href="{{ route('business.listings.index') }}" class="small">← All listings</a><x-ui.status-badge :status="$listing->status->value" /></div>
+    @if ($listing->rejection_reason)<div class="alert alert--warning" style="margin-bottom:20px"><strong>Review note</strong><p>{{ $listing->rejection_reason }}</p></div>@endif
+    <div class="grid grid--2 portal-detail-grid">
+        <section class="card portal-form-card stack"><div class="row row--between"><div><span class="eyebrow">{{ $listing->type->label() }} · {{ $listing->category->name }}</span><h2>{{ $listing->title }}</h2></div>@if (!in_array($listing->status, [\App\Enums\ListingStatus::Archived, \App\Enums\ListingStatus::Expired], true))<a class="btn btn--secondary btn--sm" href="{{ route('business.listings.edit', $listing->id) }}">Edit</a>@endif</div>
+            <p>{{ $listing->description }}</p>
+            @if ($listing->media)<div class="grid grid--2">@foreach ($listing->media as $image)<img class="portal-listing-image" src="{{ asset('storage/'.$image) }}" alt="{{ $listing->title }}">@endforeach</div>@endif
+            @if ($listing->type->value === 'offer' && $listing->offerDetails)<div class="portal-detail-box"><strong>{{ $listing->offerDetails->benefitLabel() }}</strong><p class="small">{{ $listing->offerDetails->redemption_method->label() }}</p><p class="small">{{ $listing->offerDetails->redemption_instructions }}</p></div>@endif
+            @if ($listing->type->value === 'opportunity' && $listing->opportunityDetails)<div class="portal-detail-box"><strong>{{ $listing->opportunityDetails->opportunity_type->label() }}</strong><p>{{ $listing->opportunityDetails->eligibility }}</p><p class="small">{{ $listing->opportunityDetails->application_method->label() }}</p><p class="small">{{ $listing->opportunityDetails->applicationTarget() }}</p></div>@endif
+            <dl class="portal-facts"><div><dt>Location</dt><dd>{{ $listing->location ?: ($listing->is_remote ? 'Remote' : 'Not specified') }}</dd></div><div><dt>Starts</dt><dd>{{ $listing->start_date?->format('d M Y') ?? 'Not set' }}</dd></div><div><dt>End / deadline</dt><dd>{{ $listing->deadline?->format('d M Y') ?? $listing->end_date?->format('d M Y') ?? 'Not set' }}</dd></div><div><dt>Submitted</dt><dd>{{ $listing->submitted_at?->format('d M Y, H:i') ?? 'Not submitted' }}</dd></div></dl>
+            @if ($listing->terms)<div><strong>Terms</strong><p class="small">{{ $listing->terms }}</p></div>@endif
+        </section>
+        <aside class="stack">
+            <div class="card portal-form-card stack"><h3>Actions</h3>
+                @if ($listing->type === \App\Enums\ListingType::Opportunity && $listing->opportunityDetails?->application_method === \App\Enums\ApplicationMethod::Plexha)<a class="btn btn--primary btn--sm" href="{{ route('business.listings.applications', $listing->id) }}">View applicants ({{ $listing->applications_count ?? 0 }})</a>@endif
+                @if (!in_array($listing->status, [\App\Enums\ListingStatus::Archived, \App\Enums\ListingStatus::Expired], true))<a class="btn btn--secondary btn--sm" href="{{ route('business.listings.edit', $listing->id) }}">Edit listing</a>@endif
+                @if ($listing->status === \App\Enums\ListingStatus::Draft || $listing->status === \App\Enums\ListingStatus::Rejected)<form method="POST" action="{{ route('business.listings.submit', $listing->id) }}">@csrf<x-ui.button type="submit" block>Submit for review</x-ui.button></form>@endif
+                @if ($listing->status === \App\Enums\ListingStatus::Approved)<form method="POST" action="{{ route('business.listings.pause', $listing->id) }}">@csrf<x-ui.button type="submit" variant="secondary" block>Pause listing</x-ui.button></form>@endif
+                @if ($listing->status === \App\Enums\ListingStatus::Paused)<form method="POST" action="{{ route('business.listings.request-changes', $listing->id) }}">@csrf<x-ui.button type="submit" block>Resubmit for review</x-ui.button></form>@endif
+                @if (!in_array($listing->status, [\App\Enums\ListingStatus::Draft, \App\Enums\ListingStatus::Rejected, \App\Enums\ListingStatus::Approved, \App\Enums\ListingStatus::Paused], true))<p class="small muted">No actions are available for this listing in its current state.</p>@endif
+                @if ($listing->status === \App\Enums\ListingStatus::Approved && $listing->isCurrentlyActive())<a href="{{ $listing->publicPath() }}" target="_blank" rel="noopener" class="small">View public listing ↗</a>@endif
+            </div>
+            <div class="card portal-form-card"><h3>Review history</h3>@if ($reviewHistory->isNotEmpty())<div class="portal-timeline">@foreach ($reviewHistory as $action)<div class="portal-timeline__item"><strong>{{ str($action->action)->replace('_', ' ')->headline() }}</strong><span class="small muted">{{ $action->created_at->format('d M Y, H:i') }}@if ($action->reviewer) · {{ $action->reviewer->name }}@endif</span>@if ($action->reason)<p class="small">{{ $action->reason }}</p>@endif</div>@endforeach</div>@else<p class="small muted">Submission and moderator updates appear here.</p>@endif</div>
+        </aside>
+    </div>
+</x-layout.portal>
