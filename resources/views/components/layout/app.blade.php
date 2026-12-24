@@ -14,7 +14,7 @@
     <meta name="twitter:title" content="{{ $ogTitle ?? $title ?? 'Plexha — Discover Buea' }}">
     <meta name="twitter:description" content="{{ $ogDescription ?? $description ?? 'Discover local businesses and opportunities in Buea.' }}">
     <link rel="icon" type="image/png" href="{{ asset('images/plexha-app-icon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/plexa.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/plexa.css') }}?v={{ filemtime(public_path('css/plexa.css')) }}">
 </head>
 @php
     $home = request()->routeIs('public.home');
