@@ -1,7 +1,7 @@
 <x-ui.card>
     <div class="stack">
-        <span class="eyebrow">{{ $opportunity->opportunity_type->label() }} · Apply in Plexha</span>
-        <h2 style="font-size:21px">{{ $hasApplied ? 'Application received' : 'Apply for this opportunity' }}</h2>
+        <span class="pub-eyebrow">{{ $opportunity->opportunity_type->label() }} · Apply in Plexha</span>
+        <h2 class="pub-apply-title">{{ $hasApplied ? 'Application received' : 'Apply for this opportunity' }}</h2>
         @if ($opportunity->organisation_name)<p>Applying to {{ $opportunity->organisation_name }} through {{ $listing->business->name }}.</p>@endif
         @if ($opportunity->eligibility)<div><strong>Eligibility and requirements</strong><p style="white-space:pre-line;margin-top:6px">{{ $opportunity->eligibility }}</p></div>@endif
 

@@ -1,98 +1,95 @@
-<x-layout.app :title="$business->name" :description="\Illuminate\Support\Str::limit($business->description ?: 'Discover offers and opportunities from '.$business->name.' in Buea.', 160)" :ogImage="$business->cover_path ? asset('storage/'.$business->cover_path) : null">
-    <div class="public-three-column public-three-column--business">
-        <aside class="public-social-sidebar public-social-sidebar--left">
-            <section class="public-sidebar-panel public-business-profile-card">
-                @if ($business->logo_path)
-                    <img class="public-business-profile-card__logo" src="{{ asset('storage/'.$business->logo_path) }}" alt="{{ $business->name }}">
-                @else
-                    <span class="public-business-profile-card__logo public-business-profile-card__logo--fallback">{{ strtoupper(substr($business->name, 0, 2)) }}</span>
-                @endif
-                <h2>{{ $business->name }}</h2>
-                <span class="public-business-verified"><span aria-hidden="true">✓</span> Verified business</span>
-                <p>{{ $business->category?->name ?? 'Local business' }}</p>
-                <a href="#business-listings">View active listings</a>
-            </section>
-            <section class="public-sidebar-panel public-side-nav-panel">
-                <h2>Business page</h2>
-                <a class="public-side-nav-item is-active" href="#business-listings"><span class="public-side-nav-item__icon">▤</span>Listings</a>
-                <a class="public-side-nav-item" href="#business-about"><span class="public-side-nav-item__icon">i</span>About</a>
-                <a class="public-side-nav-item" href="{{ route('public.explore', ['category' => $business->category?->slug]) }}"><span class="public-side-nav-item__icon">⌕</span>More in {{ $business->category?->name ?? 'Buea' }}</a>
-            </section>
-        </aside>
+<x-layout.app :title="$business->name" :description="\Illuminate\Support\Str::limit($business->description ?: 'Offers and opportunities from '.$business->name.' in Buea.', 160)" :ogImage="$business->cover_path ? asset('storage/'.$business->cover_path) : null">
+    <div class="pub-wrap pub-wrap--page">
+        <nav class="pub-crumbs" aria-label="Breadcrumb">
+            <a href="{{ route('public.home') }}">Home</a>
+            <x-icon name="chevron-right" :size="13" />
+            <a href="{{ route('public.explore') }}">Explore</a>
+            <x-icon name="chevron-right" :size="13" />
+            <span>{{ $business->name }}</span>
+        </nav>
 
-        <main class="public-social-feed">
-            <section class="public-business-cover">
-                @if ($business->cover_path)
-                    <img src="{{ asset('storage/'.$business->cover_path) }}" alt="{{ $business->name }} cover image">
-                @else
-                    <div class="public-business-cover__fallback" aria-hidden="true"></div>
-                @endif
-            </section>
+        <section class="pub-cover {{ $business->cover_path ? '' : 'pub-cover--empty' }}">
+            @if ($business->cover_path)
+                <img src="{{ asset('storage/'.$business->cover_path) }}" alt="{{ $business->name }}">
+            @endif
+        </section>
 
-            <section class="public-business-heading">
-                @if ($business->logo_path)
-                    <img class="public-business-heading__logo" src="{{ asset('storage/'.$business->logo_path) }}" alt="">
-                @else
-                    <span class="public-business-heading__logo public-business-heading__logo--fallback">{{ strtoupper(substr($business->name, 0, 2)) }}</span>
-                @endif
-                <div class="public-business-heading__identity">
-                    <div class="public-business-heading__badges"><span class="public-business-verified"><span aria-hidden="true">✓</span> Verified</span>@if ($business->category)<span class="public-business-category">{{ $business->category->name }}</span>@endif</div>
-                    <h1>{{ $business->name }}</h1>
-                    <p>{{ $business->location_text ?: ($business->address ?: 'Buea, Cameroon') }}</p>
+        <header class="pub-business-head">
+            @if ($business->logo_path)
+                <img class="pub-business-head__logo" src="{{ asset('storage/'.$business->logo_path) }}" alt="{{ $business->name }}">
+            @else
+                <span class="pub-business-head__logo pub-business-head__logo--fallback" aria-hidden="true">{{ strtoupper(substr($business->name, 0, 2)) }}</span>
+            @endif
+            <div class="pub-business-head__info">
+                <div class="pub-tags">
+                    <span class="pub-verified"><x-icon name="check-circle" :size="15" /> Verified business</span>
+                    @if ($business->category)<span class="pub-tag pub-tag--neutral">{{ $business->category->name }}</span>@endif
                 </div>
-                <span class="public-business-heading__count">{{ $listings->total() }} active {{ \Illuminate\Support\Str::plural('listing', $listings->total()) }}</span>
-            </section>
+                <h1>{{ $business->name }}</h1>
+                <p>{{ $business->location_text ?: ($business->address ?: 'Buea, Cameroon') }}</p>
+            </div>
+            <span class="pub-business-head__count">{{ $listings->total() }} active {{ \Illuminate\Support\Str::plural('listing', $listings->total()) }}</span>
+        </header>
 
-            <section class="public-sidebar-panel public-business-about-mobile" id="business-about">
-                <h2>About {{ $business->name }}</h2>
-                <p>{{ $business->description ?: 'A verified local business in Buea.' }}</p>
-            </section>
+        <div class="pub-layout">
+            <section class="pub-main" id="business-listings" aria-labelledby="business-listings-title">
+                <div class="pub-section__head pub-section__head--page">
+                    <div>
+                        <span class="pub-eyebrow">Currently available</span>
+                        <h2 id="business-listings-title">Active listings</h2>
+                    </div>
+                </div>
 
-            <section class="public-feed-section" id="business-listings" aria-labelledby="business-listings-title">
-                <div class="public-feed-section__heading"><div><h2 id="business-listings-title">Active listings</h2><p>Offers and opportunities currently available.</p></div></div>
                 @if ($listings->isNotEmpty())
-                    <div class="public-feed-list">
+                    <div class="pub-grid">
                         @foreach ($listings as $listing)
                             <x-discovery.listing-card :listing="$listing" />
                         @endforeach
                     </div>
                     <x-ui.pagination :paginator="$listings" />
                 @else
-                    <section class="public-feed-empty">
-                        <div class="public-feed-empty__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 9h8M8 12h5M8 15h3"/></svg></div>
-                        <div><h2>No active listings yet</h2><p>New offers and opportunities will appear here when published.</p></div>
-                    </section>
+                    <div class="pub-empty">
+                        <x-icon name="inbox" :size="30" />
+                        <div>
+                            <h2>No active listings yet</h2>
+                            <p>New offers and opportunities from {{ $business->name }} will appear here when published.</p>
+                        </div>
+                        <a class="pub-btn pub-btn--secondary" href="{{ route('public.explore') }}">Explore the board</a>
+                    </div>
                 @endif
             </section>
-        </main>
 
-        <aside class="public-social-sidebar public-social-sidebar--right">
-            <section class="public-sidebar-panel public-business-about" id="business-about-desktop">
-                <div class="public-sidebar-panel__heading"><h2>About this business</h2></div>
-                <p class="public-business-about__description">{{ $business->description ?: 'A verified local business in Buea.' }}</p>
-                <div class="public-business-contact-list">
-                    @if ($business->location_text || $business->address)
-                        <div><span class="public-business-contact-list__icon">⌖</span><span><small>Location</small><strong>{{ $business->location_text ?: $business->address }}</strong></span></div>
-                    @endif
-                    @if ($business->phone)
-                        <a href="tel:{{ $business->phone }}"><span class="public-business-contact-list__icon">☎</span><span><small>Phone</small><strong>{{ $business->phone }}</strong></span></a>
-                    @endif
-                    @if ($business->email)
-                        <a href="mailto:{{ $business->email }}"><span class="public-business-contact-list__icon">@</span><span><small>Email</small><strong>{{ $business->email }}</strong></span></a>
-                    @endif
-                    @if ($business->website)
-                        <a href="{{ $business->website }}" rel="noopener noreferrer nofollow" target="_blank"><span class="public-business-contact-list__icon">↗</span><span><small>Website</small><strong>Visit website</strong></span></a>
-                    @endif
-                    @foreach ($business->social_links ?? [] as $platform => $link)
-                        @if ($link)<a href="{{ $link }}" rel="noopener noreferrer nofollow" target="_blank"><span class="public-business-contact-list__icon">↗</span><span><small>{{ ucfirst($platform) }}</small><strong>View profile</strong></span></a>@endif
-                    @endforeach
-                </div>
-            </section>
-            <section class="public-sidebar-panel public-trust-panel">
-                <span class="public-trust-panel__mark" aria-hidden="true">✓</span>
-                <h2>Verified on Plexha</h2>
-                <p>This business has been reviewed by the Plexha team.</p>
-            </section>
-        </aside>
+            <aside class="pub-rail" id="business-about" aria-label="About this business">
+                <section class="pub-panel">
+                    <div class="pub-panel__head"><h2>About {{ $business->name }}</h2></div>
+                    <p class="pub-panel__text">{{ $business->description ?: 'A verified local business in Buea.' }}</p>
+                    <div class="pub-contact">
+                        @if ($business->location_text || $business->address)
+                            <div><x-icon name="pin" :size="16" /><span><small>Location</small><strong>{{ $business->location_text ?: $business->address }}</strong></span></div>
+                        @endif
+                        @if ($business->phone)
+                            <a href="tel:{{ $business->phone }}"><x-icon name="phone" :size="16" /><span><small>Phone</small><strong>{{ $business->phone }}</strong></span></a>
+                        @endif
+                        @if ($business->email)
+                            <a href="mailto:{{ $business->email }}"><x-icon name="mail" :size="16" /><span><small>Email</small><strong>{{ $business->email }}</strong></span></a>
+                        @endif
+                        @if ($business->website)
+                            <a href="{{ $business->website }}" rel="noopener noreferrer nofollow" target="_blank"><x-icon name="globe" :size="16" /><span><small>Website</small><strong>Visit website</strong></span></a>
+                        @endif
+                        @foreach ($business->social_links ?? [] as $platform => $link)
+                            @if ($link)
+                                <a href="{{ $link }}" rel="noopener noreferrer nofollow" target="_blank"><x-icon name="arrow-up-right" :size="16" /><span><small>{{ ucfirst($platform) }}</small><strong>View profile</strong></span></a>
+                            @endif
+                        @endforeach
+                    </div>
+                </section>
+
+                <section class="pub-panel pub-panel--small">
+                    <div class="pub-panel__verify"><x-icon name="shield" :size="18" /></div>
+                    <h2 class="pub-panel__title">Verified on Plexha</h2>
+                    <p class="pub-panel__text">The Plexha team has reviewed this business before its listings went live.</p>
+                </section>
+            </aside>
+        </div>
     </div>
 </x-layout.app>

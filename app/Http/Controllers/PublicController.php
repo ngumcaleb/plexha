@@ -31,7 +31,14 @@ class PublicController extends Controller
             ->orderBy('name')
             ->limit(8)
             ->get();
-        return view('public.home', compact('featured', 'recent', 'categories', 'localBusinesses'));
+
+        $stats = [
+            'listings' => Listing::publicActive()->count(),
+            'businesses' => Business::verified()->whereHas('owner', fn ($query) => $query->where('status', 'active'))->count(),
+            'categories' => $categories->count(),
+        ];
+
+        return view('public.home', compact('featured', 'recent', 'categories', 'localBusinesses', 'stats'));
     }
 
     public function explore(Request $request): View
