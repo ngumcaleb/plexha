@@ -810,3 +810,150 @@ ul { margin: 0; padding-left: 20px; }
     .discovery-type-rail { margin-right: -12px; margin-left: -12px; padding-right: 12px; padding-left: 12px; }
     .discovery-category-rail, .discovery-listing-rail { margin-right: -12px; margin-left: -12px; padding-right: 12px; padding-left: 12px; }
 }
+
+/* Refined marketplace home */
+.public-home-shell { background: #F7F8FA; color: #17213B; }
+.discovery-topbar { border-bottom-color: #E9ECF1; background: rgba(255,255,255,.97); }
+.discovery-topbar__inner { max-width: 1200px; }
+.discovery-topbar__location svg { stroke: #52647D; }
+.discovery-topbar__location strong { font-size: 12px; font-weight: 700; }
+.discovery-topbar__location small { color: #788396; }
+.discovery-topbar__nav { gap: 4px; }
+.discovery-topbar__nav a { color: #687487; font-size: 13px; font-weight: 600; }
+.discovery-topbar__nav a:hover, .discovery-topbar__nav a.is-active { background: #F2F5FA; color: #1E3FAF; }
+.discovery-topbar__account { border-color: #D9DEE8; border-radius: 9px; color: #26344D; font-size: 12px; }
+.plexha-home { min-height: 100vh; padding: 26px 0 72px; }
+.plexha-home__inner { display: grid; gap: 30px; width: min(1160px, 100%); padding: 0 24px; margin: 0 auto; }
+.plexha-home-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px, 410px); align-items: end; gap: 34px; padding: 22px 0 25px; border-bottom: 1px solid #E5E9EF; }
+.plexha-home-intro__location { display: inline-flex; align-items: center; gap: 7px; color: #5E6A7C; font-size: 12px; font-weight: 650; }
+.plexha-home-intro__location svg { width: 17px; height: 17px; fill: none; stroke: #6F7E94; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.plexha-home-intro h1 { margin: 14px 0 7px; color: #17213B; font-size: clamp(34px, 4vw, 46px); font-weight: 750; letter-spacing: -.055em; line-height: 1.05; }
+.plexha-home-intro h1 span { color: #2457F5; }
+.plexha-home-intro__copy > p:last-child { color: #6B7688; font-size: 14px; }
+.plexha-home-search { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 5px 0 14px; border: 1px solid #DDE2E9; border-radius: 11px; background: white; box-shadow: 0 2px 5px rgba(23,33,59,.025); }
+.plexha-home-search:focus-within { border-color: #91A7F8; box-shadow: 0 0 0 3px rgba(36,87,245,.08); }
+.plexha-home-search > svg { flex: 0 0 auto; width: 19px; height: 19px; fill: none; stroke: #8490A1; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.plexha-home-search input { flex: 1; min-width: 0; height: 42px; border: 0; outline: 0; background: transparent; color: #17213B; font: inherit; font-size: 13px; }
+.plexha-home-search input::placeholder { color: #929CAB; }
+.plexha-home-search button { min-height: 38px; padding: 0 14px; border: 0; border-radius: 8px; background: #2457F5; color: white; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.plexha-home-search button:hover { background: #1A45D4; }
+.plexha-home-filters { display: flex; gap: 8px; overflow-x: auto; margin-top: -12px; scrollbar-width: none; }
+.plexha-home-filters::-webkit-scrollbar, .plexha-category-rail::-webkit-scrollbar, .plexha-listing-rail::-webkit-scrollbar, .plexha-business-rail::-webkit-scrollbar { display: none; }
+.plexha-home-filters a { display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 37px; padding: 0 13px; border: 1px solid #DDE2E9; border-radius: 8px; background: white; color: #5F6B7D; font-size: 12px; font-weight: 650; }
+.plexha-home-filters a:hover { border-color: #B9C7F8; color: #1E3FAF; }
+.plexha-home-filters a.is-active { border-color: #2457F5; background: #2457F5; color: white; }
+.plexha-home-section { min-width: 0; }
+.plexha-home-section__heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.plexha-home-section__heading h2 { color: #202B40; font-size: 19px; font-weight: 700; letter-spacing: -.035em; }
+.plexha-home-section__heading p { margin-top: 3px; color: #7A8595; font-size: 11px; }
+.plexha-home-section__heading > a { flex: 0 0 auto; padding: 6px 0; color: #2457F5; font-size: 11px; font-weight: 700; }
+.plexha-category-rail { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+.plexha-category { display: flex; min-width: 0; align-items: center; gap: 11px; min-height: 66px; padding: 9px 12px; border: 1px solid #E4E8EE; border-radius: 11px; background: white; color: #344055; transition: border-color .15s, box-shadow .15s; }
+.plexha-category:hover { border-color: #BFCDFB; box-shadow: 0 3px 12px rgba(23,33,59,.05); color: #1E3FAF; }
+.plexha-category__icon { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 9px; background: #EEF2FF; color: #3C59C5; }
+.plexha-category__icon--offer { background: #F2F5E9; color: #617A34; }
+.plexha-category__icon--event { background: #FFF2E9; color: #AE6940; }
+.plexha-category__icon svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.plexha-category__name { overflow: hidden; color: inherit; font-size: 11px; font-weight: 650; line-height: 1.3; text-overflow: ellipsis; }
+.plexha-listing-rail, .plexha-listing-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; min-width: 0; }
+.plexha-listing-rail { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.plexha-listing-card { display: flex; min-width: 0; flex-direction: column; overflow: hidden; border: 1px solid #E2E6EC; border-radius: 13px; background: white; color: #17213B; transition: transform .16s, box-shadow .16s, border-color .16s; }
+.plexha-listing-card:hover { transform: translateY(-2px); border-color: #D0D8E7; box-shadow: 0 8px 24px rgba(23,33,59,.08); color: #17213B; }
+.plexha-listing-card__media { position: relative; height: 166px; overflow: hidden; background: #EFF2F7; }
+.plexha-listing-card__media > img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+.plexha-listing-card:hover .plexha-listing-card__media > img { transform: scale(1.025); }
+.plexha-listing-card__placeholder { display: grid; width: 100%; height: 100%; place-content: center; justify-items: center; gap: 8px; background: linear-gradient(135deg,#EEF2FB,#E6EBF5); color: #455C9C; }
+.plexha-listing-card__placeholder--offer { background: linear-gradient(135deg,#F1F4E8,#E8EED8); color: #60763A; }
+.plexha-listing-card__placeholder--event { background: linear-gradient(135deg,#F7F0E8,#EFE5D8); color: #946B46; }
+.plexha-listing-card__placeholder-mark { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid currentColor; border-radius: 50%; background: rgba(255,255,255,.57); font-size: 18px; font-weight: 700; }
+.plexha-listing-card__placeholder-name { max-width: 180px; overflow: hidden; font-size: 10px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.plexha-listing-card__category, .plexha-listing-card__benefit { position: absolute; top: 11px; display: inline-flex; align-items: center; min-height: 25px; padding: 0 9px; border: 1px solid rgba(255,255,255,.72); border-radius: 7px; background: rgba(255,255,255,.94); color: #39465B; font-size: 9px; font-weight: 700; }
+.plexha-listing-card__category { left: 11px; }
+.plexha-listing-card__benefit { right: 11px; border-color: #D9EAA9; background: #EFF8D8; color: #466221; }
+.plexha-listing-card__body { display: grid; align-content: start; gap: 8px; min-height: 128px; padding: 13px 14px 14px; }
+.plexha-listing-card__eyebrow { display: flex; flex-wrap: wrap; gap: 6px; color: #768194; font-size: 9px; font-weight: 700; }
+.plexha-listing-card__eyebrow span + span::before { content: '·'; margin-right: 6px; color: #A1A8B3; }
+.plexha-listing-card__body h3 { display: -webkit-box; overflow: hidden; color: #1E293B; font-size: 14px; font-weight: 700; letter-spacing: -.015em; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.plexha-listing-card__business { display: flex; align-items: center; gap: 6px; overflow: hidden; margin-top: auto; color: #697588; font-size: 10px; white-space: nowrap; }
+.plexha-listing-card__business > img, .plexha-listing-card__business > span:first-child { display: grid; flex: 0 0 22px; width: 22px; height: 22px; place-items: center; border: 1px solid #E7EAF0; border-radius: 50%; background: #F5F6F8; color: #52627C; object-fit: cover; font-size: 9px; font-weight: 700; }
+.plexha-listing-card__business > span:nth-child(2) { overflow: hidden; color: #445065; font-weight: 650; text-overflow: ellipsis; }
+.plexha-listing-card__separator { color: #B0B6C0; }
+.plexha-listing-card__location { overflow: hidden; text-overflow: ellipsis; }
+.plexha-listing-card__apply { width: fit-content; padding: 4px 7px; border-radius: 5px; background: #EEF2FF; color: #4059B3; font-size: 9px; font-weight: 700; }
+.plexha-feed-empty { display: flex; align-items: center; gap: 14px; padding: 17px; border: 1px solid #E2E6EC; border-radius: 12px; background: white; }
+.plexha-feed-empty__icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 10px; background: #F0F3F8; color: #66758C; }
+.plexha-feed-empty__icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.plexha-feed-empty h2 { color: #263249; font-size: 13px; font-weight: 700; }
+.plexha-feed-empty p { margin-top: 3px; color: #7B8695; font-size: 10px; }
+.plexha-feed-empty > a { flex: 0 0 auto; margin-left: auto; color: #2457F5; font-size: 10px; font-weight: 700; }
+.plexha-business-rail { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.plexha-business-card { position: relative; display: grid; min-width: 0; gap: 4px; padding: 0 12px 12px; overflow: hidden; border: 1px solid #E3E7ED; border-radius: 12px; background: white; color: #263249; }
+.plexha-business-card:hover { border-color: #C8D3F6; color: #1E3FAF; }
+.plexha-business-card__cover { width: calc(100% + 24px); height: 72px; margin: 0 -12px; object-fit: cover; }
+.plexha-business-card__cover--plain { background: linear-gradient(110deg,#EEF2F7,#F6F7F9); }
+.plexha-business-card__identity { display: grid; width: 40px; height: 40px; place-items: center; overflow: hidden; margin-top: -25px; border: 3px solid white; border-radius: 11px; background: #EEF2FF; color: #465B9E; font-size: 14px; font-weight: 700; }
+.plexha-business-card__identity img { width: 100%; height: 100%; object-fit: cover; }
+.plexha-business-card__name { overflow: hidden; margin-top: 2px; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.plexha-business-card__meta { overflow: hidden; color: #7B8695; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.plexha-business-prompt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid #E0E5ED; border-radius: 11px; background: #F1F4F9; }
+.plexha-business-prompt > div { display: grid; gap: 3px; }
+.plexha-business-prompt strong { color: #2B374C; font-size: 11px; }
+.plexha-business-prompt span { color: #768194; font-size: 10px; }
+.plexha-business-prompt > a { flex: 0 0 auto; color: #2457F5; font-size: 10px; font-weight: 700; }
+
+@media (max-width: 760px) {
+    .public-home-shell { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+    .discovery-topbar__inner { min-height: 58px; gap: 9px; padding: 0 14px; }
+    .discovery-topbar__location { gap: 4px; }
+    .discovery-topbar__location strong { font-size: 10px; }
+    .discovery-topbar__location small { display: none; }
+    .discovery-topbar__nav { display: none; }
+    .discovery-topbar__account { min-height: 34px; padding: 0 11px; margin-left: auto; border-radius: 8px; font-size: 10px; }
+    .plexha-home { padding: 12px 0 26px; }
+    .plexha-home__inner { gap: 23px; padding: 0 15px; }
+    .plexha-home-intro { grid-template-columns: 1fr; gap: 14px; padding: 12px 0 2px; border-bottom: 0; }
+    .plexha-home-intro__location { gap: 5px; font-size: 10px; }
+    .plexha-home-intro__location svg { width: 15px; height: 15px; }
+    .plexha-home-intro h1 { margin: 7px 0 4px; font-size: 29px; letter-spacing: -.045em; }
+    .plexha-home-intro__copy > p:last-child { font-size: 11px; }
+    .plexha-home-search { height: 46px; gap: 8px; padding-left: 11px; border-radius: 9px; }
+    .plexha-home-search > svg { width: 17px; height: 17px; }
+    .plexha-home-search input { height: 40px; font-size: 11px; }
+    .plexha-home-search button { min-height: 36px; padding: 0 11px; border-radius: 7px; font-size: 10px; }
+    .plexha-home-filters { gap: 7px; margin: -5px -15px 0; padding: 0 15px 2px; }
+    .plexha-home-filters a { min-height: 34px; padding: 0 11px; font-size: 10px; }
+    .plexha-home-section__heading { gap: 10px; margin-bottom: 11px; }
+    .plexha-home-section__heading h2 { font-size: 16px; }
+    .plexha-home-section__heading p { font-size: 10px; }
+    .plexha-home-section__heading > a { font-size: 10px; }
+    .plexha-category-rail { display: flex; gap: 9px; overflow-x: auto; margin: 0 -15px; padding: 1px 15px 4px; scrollbar-width: none; }
+    .plexha-category { flex: 0 0 91px; min-height: 81px; flex-direction: column; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; text-align: center; }
+    .plexha-category__icon { flex-basis: 35px; width: 35px; height: 35px; border-radius: 9px; }
+    .plexha-category__icon svg { width: 17px; height: 17px; }
+    .plexha-category__name { max-width: 100%; font-size: 10px; }
+    .plexha-listing-rail { grid-auto-columns: minmax(235px, 78%); grid-auto-flow: column; grid-template-columns: none; gap: 10px; overflow-x: auto; margin: 0 -15px; padding: 1px 15px 6px; scroll-snap-type: x mandatory; }
+    .plexha-listing-rail > * { scroll-snap-align: start; }
+    .plexha-listing-grid { grid-template-columns: 1fr; gap: 10px; }
+    .plexha-listing-card__media { height: 145px; }
+    .plexha-listing-card__body { min-height: 112px; gap: 6px; padding: 11px 12px; }
+    .plexha-listing-card__body h3 { font-size: 13px; }
+    .plexha-business-rail { display: flex; gap: 10px; overflow-x: auto; margin: 0 -15px; padding: 0 15px 5px; scrollbar-width: none; }
+    .plexha-business-card { flex: 0 0 180px; }
+    .plexha-feed-empty { align-items: flex-start; gap: 10px; padding: 13px; }
+    .plexha-feed-empty__icon { flex-basis: 35px; width: 35px; height: 35px; border-radius: 9px; }
+    .plexha-feed-empty__icon svg { width: 18px; height: 18px; }
+    .plexha-feed-empty h2 { font-size: 11px; }
+    .plexha-feed-empty p { font-size: 10px; line-height: 1.45; }
+    .plexha-feed-empty > a { align-self: center; font-size: 10px; }
+    .plexha-business-prompt { padding: 12px; }
+    .discovery-bottom-nav { border-top-color: #E5E9EF; box-shadow: 0 -4px 16px rgba(23,33,59,.05); }
+    .discovery-bottom-nav a { color: #778295; font-size: 9px; }
+    .discovery-bottom-nav a.is-active { color: #2457F5; }
+}
+
+@media (max-width: 390px) {
+    .discovery-topbar__inner { gap: 7px; padding: 0 11px; }
+    .discovery-topbar .brand__image { width: 86px; height: 29px; }
+    .plexha-home__inner { padding-right: 12px; padding-left: 12px; }
+    .plexha-home-filters, .plexha-category-rail, .plexha-listing-rail, .plexha-business-rail { margin-right: -12px; margin-left: -12px; padding-right: 12px; padding-left: 12px; }
+}

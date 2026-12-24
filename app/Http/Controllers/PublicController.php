@@ -25,10 +25,13 @@ class PublicController extends Controller
             ->orderByDesc('approved_at')->limit(8)->get();
 
         $categories = Category::active()->orderBy('sort_order')->orderBy('name')->get();
-        $businessCount = Business::verified()->whereHas('owner', fn ($q) => $q->where('status', 'active'))->count();
-        $listingCount = Listing::publicActive()->count();
-
-        return view('public.home', compact('featured', 'recent', 'categories', 'businessCount', 'listingCount'));
+        $localBusinesses = Business::verified()
+            ->whereHas('owner', fn ($query) => $query->where('status', 'active'))
+            ->with('category')
+            ->orderBy('name')
+            ->limit(8)
+            ->get();
+        return view('public.home', compact('featured', 'recent', 'categories', 'localBusinesses'));
     }
 
     public function explore(Request $request): View
