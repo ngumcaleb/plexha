@@ -19,7 +19,7 @@ class UpdateProfileRequest extends FormRequest
             'institution' => ['nullable', 'string', 'max:160'],
             'course' => ['nullable', 'string', 'max:160'],
             'year_of_study' => ['nullable', 'string', 'max:40'],
-            'profile_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'profile_image' => ['nullable', 'image', 'mimes:jpg,jpeg,jfif,png,webp', 'max:4096'],
             'notification_settings' => ['nullable', 'array'],
             'notification_settings.new_listings' => ['boolean'],
             'notification_settings.expiry_reminders' => ['boolean'],

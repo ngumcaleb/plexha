@@ -5,65 +5,79 @@
         $hasListings = $featured->isNotEmpty() || $fresh->isNotEmpty();
     @endphp
 
-    <div class="plexha-home">
-        <div class="plexha-home__inner">
-            <section class="plexha-home-intro" aria-labelledby="plexha-home-title">
-                <div class="plexha-home-intro__copy">
-                    <p class="plexha-home-intro__location">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>
-                        Buea, Cameroon
-                    </p>
-                    <h1 id="plexha-home-title">Find your place in <span>Buea.</span></h1>
-                    <p>Local finds, student deals and opportunities worth knowing about.</p>
-                </div>
+    <div class="public-three-column public-three-column--home">
+        <aside class="public-social-sidebar public-social-sidebar--left">
+            @if (auth()->check() && auth()->user()->role->value === 'student')
+                <section class="public-sidebar-panel public-profile-panel">
+                    <div class="public-profile-panel__avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                    <h2>{{ auth()->user()->name }}</h2>
+                    <p>Discover more around Buea</p>
+                    <a href="{{ route('student.profile') }}">View your profile</a>
+                </section>
+            @else
+                <section class="public-sidebar-panel public-join-panel">
+                    <span class="public-sidebar-kicker">Welcome to Plexha</span>
+                    <h2>Good things happen close by.</h2>
+                    <p>Sign in to save places, follow opportunities and apply to local listings.</p>
+                    <a class="public-sidebar-primary" href="{{ route('portal.login') }}">Sign in</a>
+                    <a class="public-sidebar-secondary" href="{{ route('student.register') }}">Create a student account</a>
+                </section>
+            @endif
 
-                <form class="plexha-home-search" action="{{ route('public.explore') }}" method="GET" role="search">
+            <section class="public-sidebar-panel public-side-nav-panel">
+                <h2>Discover</h2>
+                <a class="public-side-nav-item is-active" href="{{ route('public.home') }}"><span class="public-side-nav-item__icon">⌂</span>For you</a>
+                <a class="public-side-nav-item" href="{{ route('public.explore') }}"><span class="public-side-nav-item__icon">⌕</span>Explore all</a>
+                <a class="public-side-nav-item" href="{{ route('public.explore', ['type' => 'offer']) }}"><span class="public-side-nav-item__icon">%</span>Offers &amp; discounts</a>
+                <a class="public-side-nav-item" href="{{ route('public.explore', ['type' => 'opportunity']) }}"><span class="public-side-nav-item__icon">↗</span>Opportunities</a>
+                <a class="public-side-nav-item" href="{{ route('public.explore', ['type' => 'event']) }}"><span class="public-side-nav-item__icon">◷</span>Events</a>
+            </section>
+
+            @if ($categories->isNotEmpty())
+                <section class="public-sidebar-panel public-category-panel">
+                    <div class="public-sidebar-panel__heading"><h2>Categories</h2><a href="{{ route('public.explore') }}">See all</a></div>
+                    @foreach ($categories->take(7) as $category)
+                        <a class="public-category-link" href="{{ route('public.explore', ['category' => $category->slug]) }}">
+                            <span class="public-category-link__dot public-category-link__dot--{{ $category->type }}"></span>
+                            <span>{{ $category->name }}</span>
+                        </a>
+                    @endforeach
+                </section>
+            @endif
+        </aside>
+
+        <main class="public-social-feed">
+            <section class="public-search-hero" aria-labelledby="public-home-title">
+                <span class="public-search-hero__eyebrow">BUEA, CAMEROON</span>
+                <h1 id="public-home-title">Find your next good thing.</h1>
+                <p>Local places, student deals and opportunities in one feed.</p>
+                <form class="public-search-form" action="{{ route('public.explore') }}" method="GET" role="search">
                     <label class="sr-only" for="home-search">Search businesses and listings</label>
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-                    <input id="home-search" type="search" name="q" placeholder="Search places, deals, jobs" autocomplete="off">
+                    <input id="home-search" type="search" name="q" placeholder="Search deals, places, internships..." autocomplete="off">
                     <button type="submit">Search</button>
                 </form>
             </section>
 
-            <nav class="plexha-home-filters" aria-label="Browse Plexha">
-                <a class="is-active" href="{{ route('public.explore') }}">For you</a>
+            <nav class="public-feed-tabs" aria-label="Browse listing types">
+                <a class="is-active" href="{{ route('public.home') }}">For you</a>
                 <a href="{{ route('public.explore', ['type' => 'offer']) }}">Offers</a>
                 <a href="{{ route('public.explore', ['type' => 'opportunity']) }}">Opportunities</a>
                 <a href="{{ route('public.explore', ['type' => 'event']) }}">Events</a>
             </nav>
 
             @if ($categories->isNotEmpty())
-                <section class="plexha-home-section" aria-labelledby="plexha-category-title">
-                    <div class="plexha-home-section__heading">
-                        <div><h2 id="plexha-category-title">Explore categories</h2><p>Start with what matters to you.</p></div>
-                        <a href="{{ route('public.explore') }}">View all</a>
-                    </div>
-                    <div class="plexha-category-rail">
-                        @foreach ($categories->take(10) as $category)
-                            <a class="plexha-category" href="{{ route('public.explore', ['category' => $category->slug]) }}">
-                                <span class="plexha-category__icon plexha-category__icon--{{ $category->type }}" aria-hidden="true">
-                                    @if ($category->type === 'offer')
-                                        <svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 1.4-.6H19a2 2 0 0 1 2 2v7a2 2 0 0 1-.4 1.6Z"/><circle cx="16" cy="8" r="1.2"/></svg>
-                                    @elseif ($category->type === 'event')
-                                        <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17M8 14h3M8 17h6"/></svg>
-                                    @else
-                                        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg>
-                                    @endif
-                                </span>
-                                <span class="plexha-category__name">{{ $category->name }}</span>
-                            </a>
-                        @endforeach
-                    </div>
-                </section>
+                <nav class="public-quick-categories" aria-label="Popular categories">
+                    @foreach ($categories->take(6) as $category)
+                        <a href="{{ route('public.explore', ['category' => $category->slug]) }}">{{ $category->name }} <span aria-hidden="true">→</span></a>
+                    @endforeach
+                </nav>
             @endif
 
             @if ($featured->isNotEmpty())
-                <section class="plexha-home-section" aria-labelledby="plexha-featured-title">
-                    <div class="plexha-home-section__heading">
-                        <div><h2 id="plexha-featured-title">Featured around Buea</h2><p>Selected local offers and opportunities.</p></div>
-                        <a href="{{ route('public.explore') }}">See all</a>
-                    </div>
-                    <div class="plexha-listing-rail">
+                <section class="public-feed-section" aria-labelledby="public-featured-title">
+                    <div class="public-feed-section__heading"><div><h2 id="public-featured-title">Featured around Buea</h2><p>Listings selected by the Plexha team.</p></div><a href="{{ route('public.explore') }}">See all</a></div>
+                    <div class="public-feed-list">
                         @foreach ($featured as $listing)
                             <x-discovery.listing-card :listing="$listing" />
                         @endforeach
@@ -72,12 +86,9 @@
             @endif
 
             @if ($fresh->isNotEmpty())
-                <section class="plexha-home-section" aria-labelledby="plexha-latest-title">
-                    <div class="plexha-home-section__heading">
-                        <div><h2 id="plexha-latest-title">Recently added</h2><p>New from businesses and organisations in Buea.</p></div>
-                        <a href="{{ route('public.explore', ['sort' => 'recent']) }}">See all</a>
-                    </div>
-                    <div class="plexha-listing-grid">
+                <section class="public-feed-section" aria-labelledby="public-recent-title">
+                    <div class="public-feed-section__heading"><div><h2 id="public-recent-title">Recently added</h2><p>Fresh listings from verified local businesses.</p></div><a href="{{ route('public.explore', ['sort' => 'recent']) }}">See all</a></div>
+                    <div class="public-feed-list">
                         @foreach ($fresh as $listing)
                             <x-discovery.listing-card :listing="$listing" />
                         @endforeach
@@ -86,50 +97,49 @@
             @endif
 
             @unless ($hasListings)
-                <section class="plexha-feed-empty" aria-label="No public listings yet">
-                    <div class="plexha-feed-empty__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 9h8M8 12h5M8 15h3"/></svg>
-                    </div>
-                    <div><h2>More to discover soon</h2><p>There are no public listings yet. New posts appear here after review.</p></div>
-                    <a href="{{ route('public.explore') }}">Browse all categories</a>
+                <section class="public-feed-empty">
+                    <div class="public-feed-empty__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v13H4zM8 9h8M8 12h5M8 15h3"/></svg></div>
+                    <div><h2>Your Buea feed is getting ready.</h2><p>New listings appear here after they have been reviewed.</p></div>
+                    <a href="{{ route('public.explore') }}">Browse categories</a>
                 </section>
             @endunless
+        </main>
 
+        <aside class="public-social-sidebar public-social-sidebar--right">
             @if ($localBusinesses->isNotEmpty())
-                <section class="plexha-home-section" aria-labelledby="plexha-business-title">
-                    <div class="plexha-home-section__heading">
-                        <div><h2 id="plexha-business-title">Local businesses</h2><p>Meet verified places around town.</p></div>
-                        <a href="{{ route('public.explore') }}">Explore</a>
-                    </div>
-                    <div class="plexha-business-rail">
-                        @foreach ($localBusinesses as $business)
-                            <a class="plexha-business-card" href="{{ route('public.businesses.show', $business) }}">
-                                @if ($business->cover_path)
-                                    <img class="plexha-business-card__cover" src="{{ asset('storage/'.$business->cover_path) }}" alt="" loading="lazy">
+                <section class="public-sidebar-panel">
+                    <div class="public-sidebar-panel__heading"><h2>Local businesses</h2><span>{{ $localBusinesses->count() }}</span></div>
+                    <p class="public-sidebar-panel__subtext">Verified places around Buea.</p>
+                    <div class="public-business-list">
+                        @foreach ($localBusinesses->take(5) as $business)
+                            <a class="public-business-row" href="{{ route('public.businesses.show', $business) }}">
+                                @if ($business->logo_path)
+                                    <img src="{{ asset('storage/'.$business->logo_path) }}" alt="" loading="lazy">
                                 @else
-                                    <span class="plexha-business-card__cover plexha-business-card__cover--plain" aria-hidden="true"></span>
+                                    <span class="public-business-row__avatar">{{ strtoupper(substr($business->name, 0, 1)) }}</span>
                                 @endif
-                                <span class="plexha-business-card__identity">
-                                    @if ($business->logo_path)
-                                        <img src="{{ asset('storage/'.$business->logo_path) }}" alt="" loading="lazy">
-                                    @else
-                                        <span>{{ strtoupper(substr($business->name, 0, 1)) }}</span>
-                                    @endif
-                                </span>
-                                <span class="plexha-business-card__name">{{ $business->name }}</span>
-                                <span class="plexha-business-card__meta">{{ $business->category?->name ?? 'Local business' }}<span aria-hidden="true"> · </span>{{ $business->location_text ?: 'Buea' }}</span>
+                                <span><strong>{{ $business->name }}</strong><small>{{ $business->category?->name ?? 'Local business' }}</small></span>
+                                <span class="public-business-row__arrow" aria-hidden="true">›</span>
                             </a>
                         @endforeach
                     </div>
+                    <a class="public-sidebar-link" href="{{ route('public.explore') }}">Explore the feed <span aria-hidden="true">→</span></a>
                 </section>
             @endif
 
+            <section class="public-sidebar-panel public-trust-panel">
+                <span class="public-trust-panel__mark" aria-hidden="true">✓</span>
+                <h2>Listings you can trust</h2>
+                <p>Businesses are verified and every listing is reviewed before it appears publicly.</p>
+            </section>
+
             @unless (auth()->check() && auth()->user()->role->value === 'student')
-                <aside class="plexha-business-prompt">
-                    <div><strong>Own a business in Buea?</strong><span>List your offers and reach local customers.</span></div>
-                    <a href="{{ route('business.register') }}">Join Plexha <span aria-hidden="true">→</span></a>
-                </aside>
+                <section class="public-sidebar-panel public-business-cta">
+                    <span class="public-sidebar-kicker">For local businesses</span>
+                    <h2>Reach more people in Buea.</h2>
+                    <a class="public-sidebar-primary" href="{{ route('business.register') }}">List your business</a>
+                </section>
             @endunless
-        </div>
+        </aside>
     </div>
 </x-layout.app>

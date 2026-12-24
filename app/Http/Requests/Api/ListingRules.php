@@ -19,7 +19,7 @@ trait ListingRules
             'title' => ['required', 'string', 'max:160'],
             'description' => ['required', 'string', 'min:20', 'max:5000'],
             'media' => ['nullable', 'array', 'max:4'],
-            'media.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'media.*' => ['image', 'mimes:jpg,jpeg,jfif,png,webp', 'max:4096'],
             'start_date' => ['nullable', 'date'],
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
             'deadline' => ['nullable', 'date', 'after_or_equal:start_date'],

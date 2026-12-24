@@ -13,7 +13,7 @@ return [
         'require_rereview_on_edit' => env('PLEXA_REQUIRE_REREVIEW_ON_EDIT', true),
         'featured_limit' => env('PLEXA_FEATURED_LIMIT', 6),
         'media_max_kb' => env('PLEXA_MEDIA_MAX_KB', 4096),
-        'media_mimes' => ['jpg', 'jpeg', 'png', 'webp'],
+        'media_mimes' => ['jpg', 'jpeg', 'jfif', 'png', 'webp'],
         'max_media_per_listing' => 4,
     ],
 
