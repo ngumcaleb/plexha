@@ -130,6 +130,35 @@ class BusinessListingController extends Controller
         return response()->json(['message' => 'Listing resubmitted for review.', 'listing' => new OwnerListingResource($model)]);
     }
 
+    public function applications(Request $request, int $listing): JsonResponse
+    {
+        $model = $request->user()->business()->firstOrFail()->listings()->findOrFail($listing);
+        $this->authorize('view', $model);
+        abort_unless($model->type === ListingType::Opportunity, 404);
+
+        $applications = $model->applications()->latest()->paginate(20);
+
+        return response()->json([
+            'data' => $applications->getCollection()->map(fn ($app) => [
+                'id' => $app->id,
+                'applicant_name' => $app->applicant_name,
+                'applicant_email' => $app->applicant_email,
+                'phone' => $app->phone,
+                'cover_letter' => $app->cover_letter,
+                'resume_url' => $app->resume_url,
+                'answers' => $app->answers ?? [],
+                'status' => $app->status,
+                'submitted_at' => $app->created_at?->toIso8601String(),
+            ])->values()->all(),
+            'meta' => [
+                'current_page' => $applications->currentPage(),
+                'last_page' => $applications->lastPage(),
+                'per_page' => $applications->perPage(),
+                'total' => $applications->total(),
+            ],
+        ]);
+    }
+
     private function attachMedia(Request $request, array &$data): void
     {
         if ($request->hasFile('media')) {

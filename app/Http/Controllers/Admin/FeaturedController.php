@@ -28,7 +28,7 @@ class FeaturedController extends Controller
     public function toggle(Request $request, Listing $listing): RedirectResponse
     {
         try {
-            $this->moderation->setFeatured($listing, ! $listing->featured_at, $request->user());
+            $this->moderation->setFeatured($listing, ! $listing->isFeatured(), $request->user());
         } catch (DomainException $exception) {
             return back()->withErrors(['featured' => $exception->getMessage()]);
         }

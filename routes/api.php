@@ -61,6 +61,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/listings', [BusinessListingController::class, 'index']);
         Route::post('/listings', [BusinessListingController::class, 'store'])->middleware('throttle:submissions');
         Route::get('/listings/{listing}', [BusinessListingController::class, 'show']);
+        Route::get('/listings/{listing}/applications', [BusinessListingController::class, 'applications']);
         Route::patch('/listings/{listing}', [BusinessListingController::class, 'update'])->middleware('throttle:submissions');
         Route::post('/listings/{listing}/submit', [BusinessListingController::class, 'submit'])->middleware('throttle:submissions');
         Route::post('/listings/{listing}/pause', [BusinessListingController::class, 'pause']);

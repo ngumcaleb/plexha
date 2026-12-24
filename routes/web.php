@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Business\ListingController as BusinessListingController;
 use App\Http\Controllers\Business\PortalController as BusinessPortalController;
+use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\Portal\AuthController as PortalAuthController;
 use App\Http\Controllers\Portal\NotificationController as PortalNotificationController;
 use App\Http\Controllers\PublicController;
@@ -26,6 +27,11 @@ Route::post('/listings/{listing:slug}/report', [PublicController::class, 'report
 
 Route::get('/login', [PortalAuthController::class, 'showSharedLogin'])->name('portal.login');
 Route::post('/login', [PortalAuthController::class, 'sharedLogin'])->middleware('throttle:auth')->name('portal.login.attempt');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:auth')->name('password.update');
+});
 
 Route::post('/listings/{slug}/apply', [OpportunityApplicationController::class, 'store'])
     ->middleware(['auth', 'active', 'role:student', 'throttle:submissions'])

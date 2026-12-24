@@ -60,7 +60,7 @@ class DiscoveryController extends Controller
 
     private function markSaved(array $listings, Request $request): void
     {
-        $user = $request->user();
+        $user = $request->user('sanctum');
         if (! $user || $user->role->value !== 'student') {
             return;
         }

@@ -50,7 +50,7 @@ class ListingResource extends JsonResource
                 'application_contact' => $opportunity->application_contact,
                 'organisation_name' => $opportunity->organisation_name,
             ] : null,
-            'is_featured' => (bool) $this->featured_at,
+            'is_featured' => $this->isFeatured(),
             'public_url' => $this->publicPath(),
             'is_saved' => $this->when(isset($this->is_saved), (bool) $this->is_saved),
             'created_at' => $this->created_at?->toIso8601String(),

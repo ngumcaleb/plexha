@@ -165,6 +165,12 @@ class Listing extends Model
             });
     }
 
+    public function isFeatured(): bool
+    {
+        return $this->featured_at !== null
+            && ($this->featured_until === null || ! $this->featured_until->isPast());
+    }
+
     public function scopeFeatured(Builder $query): Builder
     {
         return $query->whereNotNull('featured_at')

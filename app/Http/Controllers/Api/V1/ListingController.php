@@ -16,7 +16,7 @@ class ListingController extends Controller
             ->with(['category', 'business', 'offerDetails', 'opportunityDetails'])
             ->firstOrFail();
 
-        $user = $request->user();
+        $user = $request->user('sanctum');
         $listing->is_saved = $user && $user->role->value === 'student'
             ? $user->savedListings()->where('listing_id', $listing->id)->exists()
             : false;
